@@ -376,7 +376,14 @@ main > .section:nth-of-type(even) {
 }
 
 .run-card__title {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.25rem;
+}
+
+.run-card__caption {
+  margin: 0.85rem 0 0;
+  font-size: var(--vc-small);
+  line-height: 1.45;
+  color: var(--vc-muted);
 }
 
 .brand-logo-wordmark {
@@ -495,19 +502,33 @@ main > .section:nth-of-type(even) {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1.75fr) minmax(10.5rem, 13rem) minmax(4.75rem, auto);
-  column-gap: 1rem;
-  row-gap: 0.65rem;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   font-size: var(--vc-small);
 }
 
 .run-list__row {
-  display: contents;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'step badge'
+    'owner badge';
+  column-gap: 0.75rem;
+  row-gap: 0.15rem;
+  align-items: center;
+  min-width: 0;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--vc-line);
+}
+
+.run-list__row:first-child {
+  border-top: 0;
+  padding-top: 0.35rem;
 }
 
 .run-list__step {
+  grid-area: step;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -517,18 +538,35 @@ main > .section:nth-of-type(even) {
 
 .run-list__step-name {
   font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .run-list__owner {
+  grid-area: owner;
   color: var(--vc-ink-2);
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  padding-left: calc(24px + 0.5rem);
+  overflow-wrap: anywhere;
 }
 
 .run-list__row > nve-badge {
+  grid-area: badge;
   justify-self: end;
+  align-self: center;
+}
+
+@media (min-width: 40rem) {
+  .run-list__row {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) auto;
+    grid-template-areas: 'step owner badge';
+    column-gap: 1rem;
+    padding: 0.6rem 0;
+  }
+
+  .run-list__owner {
+    padding-left: 0;
+  }
 }
 
 .theme-toggle-placeholder {

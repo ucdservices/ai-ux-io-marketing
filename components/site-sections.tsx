@@ -40,6 +40,7 @@ function HeroRunCard() {
             </li>
           ))}
         </ol>
+        <p className="run-card__caption">{hero.run.caption}</p>
       </nve-card-content>
     </nve-card>
   );

@@ -1,4 +1,4 @@
-export const CONTENT_UPDATED = '2026-10-27';
+export const CONTENT_UPDATED = '2026-11-15';
 
 export const site = {
   name: 'ai-ux.io',
