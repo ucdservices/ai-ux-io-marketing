@@ -16,6 +16,10 @@ import { BrandLogo } from '@/components/brand-logo';
 import { SectionStack } from '@/components/section-stack';
 import { ThemeToggleLazy } from '@/components/theme-toggle-lazy';
 
+function productHost(href: string) {
+  return new URL(href).hostname.replace(/^www\./, '');
+}
+
 function HeroRunCard() {
   return (
     <nve-card className="run-card">
@@ -248,7 +252,7 @@ export function SitePage() {
                       ) : null}
                       {card.href ? (
                         <ExternalLink href={card.href} className="text-link">
-                          {card.title === 'UCD Agent' ? 'ucdagent.com' : 'ucdbots.com'}
+                          {productHost(card.href)}
                         </ExternalLink>
                       ) : null}
                       </div>
