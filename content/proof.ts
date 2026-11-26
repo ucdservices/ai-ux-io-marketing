@@ -50,7 +50,7 @@ export const proof = {
     body: 'My Cursor profile is public. It shows the agents I run and how often.',
     stats: {
       agentsRun: '110',
-      agentsRunLabel: 'agents run',
+      agentsRunLabel: 'agents run per month',
       currentStreak: '187 days',
       currentStreakLabel: 'current streak',
       tokens: '1.5B',
