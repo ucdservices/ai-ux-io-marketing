@@ -31,11 +31,11 @@ function HeroRunCard() {
             <li key={row.step} className="run-list__row">
               <span className="run-list__step">
                 {row.human ? (
-                  <span className="visually-hidden">Vijay, human lead: </span>
+                  <span className="visually-hidden">Human-driven: </span>
                 ) : (
-                  <span className="visually-hidden">AI teammate: </span>
+                  <span className="visually-hidden">AI agents: </span>
                 )}
-                <OwnerMark human={row.human} owner={row.owner} />
+                <OwnerMark human={row.human} owner={row.owner} mark="person" />
                 <span className="run-list__step-name">{row.step}</span>
               </span>
               <span className="run-list__owner">{row.owner}</span>
@@ -49,11 +49,18 @@ function HeroRunCard() {
   );
 }
 
-function OwnerMark({ human }: { human: boolean; owner: string }) {
+function OwnerMark({
+  human,
+  mark = 'V',
+}: {
+  human: boolean;
+  owner: string;
+  mark?: string;
+}) {
   if (human) {
     return (
       <span className="owner-mark owner-mark--human" aria-hidden="true">
-        <span>V</span>
+        {mark === 'person' ? <nve-icon name="person" size="sm" /> : <span>{mark}</span>}
       </span>
     );
   }

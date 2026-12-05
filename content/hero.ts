@@ -9,22 +9,22 @@ export const hero = {
     title: 'A run, start to finish.',
     caption: 'Illustrative run. AI teammates draft; every output passes a human gate.',
     steps: [
-      { step: 'Brief', owner: 'Vijay', human: true, status: 'Done' as const },
+      { step: 'Brief', owner: 'Human-driven', human: true, status: 'Done' as const },
       {
         step: 'Research synthesis',
-        owner: 'Research Synthesiser',
+        owner: 'AI agents',
         human: false,
         status: 'Done' as const,
       },
-      { step: 'Journey map', owner: 'Journey Mapper', human: false, status: 'Done' as const },
+      { step: 'Journey map', owner: 'AI agents', human: false, status: 'Done' as const },
       {
         step: 'Accessibility check',
-        owner: 'Accessibility Auditor',
+        owner: 'AI agents',
         human: false,
         status: 'Done' as const,
       },
-      { step: 'Prototype build', owner: 'Cursor agent', human: false, status: 'Running' as const },
-      { step: 'Review and sign-off', owner: 'Vijay', human: true, status: 'Next' as const },
+      { step: 'Prototype build', owner: 'AI agents', human: false, status: 'Running' as const },
+      { step: 'Review and sign-off', owner: 'Human-driven', human: true, status: 'Next' as const },
     ],
   },
 } as const;
