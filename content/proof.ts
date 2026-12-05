@@ -49,6 +49,8 @@ export const proof = {
     heading: 'AI use, on the record',
     body: 'My Cursor profile is public. It shows the agents I run and how often.',
     stats: {
+      daysUsing: '1,005',
+      daysUsingLabel: 'days using Cursor',
       agentsRun: '176',
       agentsRunLabel: 'agents run per month',
       currentStreak: '195 days',

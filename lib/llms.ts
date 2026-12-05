@@ -58,6 +58,7 @@ export function buildLlmsTxt() {
     '',
     `### ${proof.cursorBlock.heading}`,
     proof.cursorBlock.body,
+    `${proof.cursorBlock.stats.daysUsing} ${proof.cursorBlock.stats.daysUsingLabel}`,
     `${proof.cursorBlock.stats.agentsRun} ${proof.cursorBlock.stats.agentsRunLabel}`,
     `${proof.cursorBlock.stats.currentStreak} ${proof.cursorBlock.stats.currentStreakLabel}`,
     `${proof.cursorBlock.stats.tokens} ${proof.cursorBlock.stats.tokensLabel}`,

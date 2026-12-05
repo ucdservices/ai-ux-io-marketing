@@ -269,6 +269,10 @@ export function SitePage() {
                   </p>
                   <dl className="stat-row" aria-label="Cursor usage statistics">
                     <div>
+                      <dt>{proof.cursorBlock.stats.daysUsing}</dt>
+                      <dd>{proof.cursorBlock.stats.daysUsingLabel}</dd>
+                    </div>
+                    <div>
                       <dt>{proof.cursorBlock.stats.agentsRun}</dt>
                       <dd>{proof.cursorBlock.stats.agentsRunLabel}</dd>
                     </div>
