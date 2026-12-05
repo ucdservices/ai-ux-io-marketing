@@ -14,7 +14,6 @@ import { ExternalLink } from '@/components/external-link';
 import { LinkedInButton } from '@/components/linkedin-button';
 import { BrandLogo } from '@/components/brand-logo';
 import { SectionStack } from '@/components/section-stack';
-import { ThemeToggleLazy } from '@/components/theme-toggle-lazy';
 
 function productHost(href: string) {
   return new URL(href).hostname.replace(/^www\./, '');
@@ -71,7 +70,6 @@ export function SiteHeader() {
       <div className="site-header__inner" nve-layout="row align:space-between align:vertical-center gap:md">
         <BrandLogo />
         <div className="site-header__actions" nve-layout="row gap:sm align:vertical-center">
-          <ThemeToggleLazy />
           <LinkedInButton size="sm" />
         </div>
       </div>
@@ -85,7 +83,6 @@ export function SitePage() {
       <SiteHeader />
       <main id="main">
         <section className="section section--hero" aria-labelledby="hero-heading">
-          <div className="hero-aurora" aria-hidden="true" />
           <SectionStack className="section__inner hero">
             <div className="hero__copy">
               <h1 id="hero-heading" className="vc-display">

@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { ElementsProvider } from '@/components/elements-provider';
 import { SiteFooter } from '@/components/site-footer';
 import { ThemeInitScript } from '@/components/theme-init-script';
-import { ThemeSync } from '@/components/theme-sync';
 import { site } from '@/content/site';
 import './globals.css';
 
@@ -12,8 +11,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang={site.locale} data-theme="light" suppressHydrationWarning>
+    <html lang={site.locale} suppressHydrationWarning>
       <head>
+        <meta
+          name="theme-color"
+          content="#F2F0EB"
+          media="(prefers-color-scheme: light)"
+        />
+        <meta
+          name="theme-color"
+          content="#1E2022"
+          media="(prefers-color-scheme: dark)"
+        />
         <ThemeInitScript />
         <link
           rel="preload"
@@ -23,9 +32,12 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           crossOrigin="anonymous"
         />
       </head>
-      <body nve-theme="root auto" className="site-shell nfv">
+      <body
+        nve-theme="root light"
+        className="site-shell nfv"
+        suppressHydrationWarning
+      >
         <ElementsProvider>
-          <ThemeSync />
           <a href="#main" className="skip-link">
             Skip to main content
           </a>

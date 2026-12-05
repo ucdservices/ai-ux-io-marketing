@@ -1,25 +1,26 @@
-/* Visual language aligned with needforvelocity.com (--vc-* tokens) */
+/* Colour from vijay.ai material themes. Layout rhythm stays on --vc-* tokens. */
 
 :root {
-  --font-sans: Satoshi, -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui,
+  --font-sans:
+    Satoshi, -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui,
     sans-serif;
-  --btn-primary-bg: #01d95a;
-  --btn-primary-bg-hover: #00c04f;
-  --vc-bg: #fbfbfd;
-  --vc-bg-2: #f5f5f7;
-  --vc-surface: #fff;
-  --vc-ink: #1d1d1f;
-  --vc-ink-2: #6e6e73;
-  --vc-muted: #86868b;
-  --vc-accent: #0a84ff;
-  --vc-accent-hover: #0060df;
-  --vc-accent-soft: #0a84ff1a;
-  --vc-glass: #ffffffb8;
-  --vc-glass-border: #0000000f;
-  --vc-shadow-sm: 0 1px 3px #0000000f;
-  --vc-shadow: 0 8px 30px #00000014;
-  --vc-shadow-lg: 0 20px 60px #0000001f;
-  --vc-line: #00000014;
+  --vc-bg: var(--color-bg);
+  --vc-bg-2: var(--color-surface);
+  --vc-surface: var(--color-surface);
+  --vc-ink: var(--color-text);
+  --vc-ink-2: var(--color-text-muted);
+  --vc-muted: var(--color-text-muted);
+  --vc-accent: var(--color-text);
+  --vc-accent-hover: var(--color-text);
+  --vc-accent-soft: color-mix(in srgb, var(--color-text) 12%, transparent);
+  --vc-glass: color-mix(in srgb, var(--color-bg) 78%, transparent);
+  --vc-glass-border: var(--color-border);
+  --vc-shadow-sm: 0 1px 2px #00000014;
+  --vc-shadow: 0 8px 24px #0000001a;
+  --vc-shadow-lg: 0 20px 48px #00000024;
+  --vc-line: var(--color-border-strong);
+  --btn-primary-bg: var(--color-inverse-bg);
+  --btn-primary-bg-hover: var(--color-inverse-bg);
   --vc-display: clamp(2.75rem, 7vw, 6rem);
   --vc-h1: clamp(2.25rem, 5vw, 4rem);
   --vc-h2: clamp(1.75rem, 3.5vw, 2.75rem);
@@ -27,10 +28,10 @@
   --vc-lead: clamp(1.125rem, 1.6vw, 1.5rem);
   --vc-body: 1.0625rem;
   --vc-small: 0.875rem;
-  --vc-radius-sm: 12px;
-  --vc-radius: 20px;
-  --vc-radius-lg: 28px;
-  --vc-radius-pill: 980px;
+  --vc-radius-sm: 2px;
+  --vc-radius: 2px;
+  --vc-radius-lg: 2px;
+  --vc-radius-pill: 2px;
   --vc-gap: 1.5rem;
   --vc-gutter: max(1rem, 4.5vw);
   --vc-section: clamp(6rem, 14vw, 12rem);
@@ -42,40 +43,173 @@
   --vc-dur-fast: 0.25s;
 }
 
-:root[data-theme='dark'] {
-  --btn-primary-bg: #01d95a;
-  --btn-primary-bg-hover: #00c04f;
-  --vc-bg: #000;
-  --vc-bg-2: #0a0a0c;
-  --vc-surface: #1c1c1e;
-  --vc-ink: #f5f5f7;
-  --vc-ink-2: #a1a1a6;
-  --vc-muted: #8e8e93;
-  --vc-accent: #0a84ff;
-  --vc-accent-hover: #409cff;
-  --vc-accent-soft: #0a84ff29;
-  --vc-glass: #1c1c1eb8;
-  --vc-glass-border: #ffffff14;
-  --vc-shadow-sm: 0 1px 3px #0006;
-  --vc-shadow: 0 8px 30px #00000080;
-  --vc-shadow-lg: 0 20px 60px #0009;
-  --vc-line: #ffffff1a;
+:root,
+[data-theme='paper'] {
+  color-scheme: light;
+  --color-bg: #f2f0eb;
+  --color-surface: #f8f7f4;
+  --color-border: #d3d0c9;
+  --color-border-strong: #7b7870;
+  --color-text: #1e2022;
+  --color-text-muted: #5c5b56;
+  --color-inverse-bg: #1e2022;
+  --color-inverse-text: #f2f0eb;
+}
+
+[data-theme='glass'] {
+  color-scheme: light;
+  --color-bg: #cdd8d6;
+  --color-surface: #d7e0de;
+  --color-border: #aab3b2;
+  --color-border-strong: #6d7373;
+  --color-text: #1e2022;
+  --color-text-muted: #3e4142;
+  --color-inverse-bg: #1e2022;
+  --color-inverse-text: #cdd8d6;
+}
+
+[data-theme='stone'] {
+  color-scheme: light;
+  --color-bg: #9a958a;
+  --color-surface: #b4b0a7;
+  --color-border: #7b7870;
+  --color-border-strong: #3d3d3c;
+  --color-text: #121314;
+  --color-text-muted: #1e2022;
+  --color-inverse-bg: #121314;
+  --color-inverse-text: #9a958a;
+}
+
+[data-theme='graphite'] {
+  color-scheme: dark;
+  --color-bg: #1e2022;
+  --color-surface: #3d3d3c;
+  --color-border: #3d3d3c;
+  --color-border-strong: #7b7870;
+  --color-text: #f2f0eb;
+  --color-text-muted: #b4b0a7;
+  --color-inverse-bg: #f2f0eb;
+  --color-inverse-text: #1e2022;
+}
+
+[data-theme='carbon'] {
+  color-scheme: dark;
+  --color-bg: #121314;
+  --color-surface: #1e2022;
+  --color-border: #3d3d3c;
+  --color-border-strong: #7b7870;
+  --color-text: #f2f0eb;
+  --color-text-muted: #9a958a;
+  --color-inverse-bg: #f2f0eb;
+  --color-inverse-text: #121314;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --vc-bg: #000;
-    --vc-bg-2: #0a0a0c;
-    --vc-surface: #1c1c1e;
-    --vc-ink: #f5f5f7;
-    --vc-ink-2: #a1a1a6;
-    --vc-muted: #8e8e93;
-    --vc-accent-soft: #0a84ff29;
-    --vc-glass: #1c1c1eb8;
-    --vc-glass-border: #ffffff14;
-    --vc-shadow-sm: 0 1px 3px #0006;
-    --vc-shadow: 0 8px 30px #00000080;
-    --vc-shadow-lg: 0 20px 60px #0009;
-    --vc-line: #ffffff1a;
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --color-bg: #1e2022;
+    --color-surface: #3d3d3c;
+    --color-border: #3d3d3c;
+    --color-border-strong: #7b7870;
+    --color-text: #f2f0eb;
+    --color-text-muted: #b4b0a7;
+    --color-inverse-bg: #f2f0eb;
+    --color-inverse-text: #1e2022;
   }
+}
+
+.theme-section:has(.theme-selector[hidden]) {
+  display: none;
+}
+
+.theme-selector {
+  margin: 0;
+  min-width: 0;
+  min-inline-size: 0;
+  max-width: 100%;
+  border: 0;
+  padding: 0;
+}
+
+.theme-selector__legend {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.theme-selector__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  max-width: 100%;
+}
+
+.theme-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 24px;
+  min-height: 24px;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.theme-option input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--color-text);
+}
+
+.theme-option input:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.theme-swatch {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+}
+
+.theme-option input:checked + .theme-swatch {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.theme-swatch--paper {
+  background-color: #f2f0eb;
+}
+
+.theme-swatch--glass {
+  background-color: #cdd8d6;
+}
+
+.theme-swatch--stone {
+  background-color: #9a958a;
+}
+
+.theme-swatch--graphite {
+  background-color: #1e2022;
+}
+
+.theme-swatch--carbon {
+  background-color: #121314;
+}
+
+.theme-option__label {
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--color-text);
 }

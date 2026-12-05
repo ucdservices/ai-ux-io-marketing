@@ -8,34 +8,32 @@ export const contentType = 'image/png';
 
 export default function OpenGraphImage() {
   return new ImageResponse(
-    (
-      <div
+    <div
+      style={{
+        width: '100%',
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        padding: 80,
+        background: '#F2F0EB',
+        color: '#1E2022',
+        fontFamily: 'Satoshi, system-ui, sans-serif',
+      }}
+    >
+      <p style={{ fontSize: 28, margin: 0, opacity: 0.7 }}>{site.name}</p>
+      <h1
         style={{
-          width: '100%',
-          height: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          padding: 80,
-          background: '#f2f3f5',
-          color: '#1a1d21',
-          fontFamily: 'Satoshi, system-ui, sans-serif',
+          fontSize: 56,
+          fontWeight: 600,
+          lineHeight: 1.15,
+          marginTop: 24,
+          maxWidth: 900,
         }}
       >
-        <p style={{ fontSize: 28, margin: 0, opacity: 0.7 }}>{site.name}</p>
-        <h1
-          style={{
-            fontSize: 56,
-            fontWeight: 600,
-            lineHeight: 1.15,
-            marginTop: 24,
-            maxWidth: 900,
-          }}
-        >
-          {hero.heading}
-        </h1>
-      </div>
-    ),
+        {hero.heading}
+      </h1>
+    </div>,
     { ...size },
   );
 }
