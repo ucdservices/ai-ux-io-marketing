@@ -1121,8 +1121,6 @@ nve-card {
   text-decoration-color: var(--color-text);
 }
 
-.site-header__actions nve-icon-button,
-.site-header__actions nve-button,
 .site-nav a {
   min-height: 24px;
   min-width: 24px;

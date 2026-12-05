@@ -69,9 +69,6 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="site-header__inner" nve-layout="row align:space-between align:vertical-center gap:md">
         <BrandLogo />
-        <div className="site-header__actions" nve-layout="row gap:sm align:vertical-center">
-          <LinkedInButton size="sm" />
-        </div>
       </div>
     </header>
   );
