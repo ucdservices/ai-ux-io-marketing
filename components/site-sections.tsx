@@ -289,16 +289,9 @@ export function SitePage() {
                       <dd>{proof.cursorBlock.stats.longestRunLabel}</dd>
                     </div>
                   </dl>
-                  <nve-button interaction="emphasis" className="cursor-cta">
-                    <a
-                      href={proof.cursorBlock.profileUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {proof.cursorBlock.cta}
-                      <span className="visually-hidden"> (opens in a new tab)</span>
-                    </a>
-                  </nve-button>
+                  <ExternalLink href={proof.cursorBlock.profileUrl} className="text-link">
+                    {proof.cursorBlock.cta}
+                  </ExternalLink>
                   <p className="vc-muted">{proof.cursorBlock.stats.sourceNote}</p>
                 </SectionStack>
               </nve-card-content>
